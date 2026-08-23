@@ -548,7 +548,8 @@ function App() {
             <h1
               style={{
                 ...titleStyle,
-                fontSize: "clamp(48px, 7.6vw, 102px)",
+                fontSize: isMobile ? "clamp(32px, 8vw, 40px)" : "clamp(42px, 4.8vw, 68px)",
+                lineHeight: 1.16,
                 maxWidth: 930,
               }}
             >
