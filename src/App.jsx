@@ -158,9 +158,11 @@ const initialData = {
     customization: "가능 (기관 맞춤형 커리큘럼 설계 및 교재 제공)",
   },
   sns: [
-    { label: "Instagram", url: "https://instagram.com/" },
-    { label: "YouTube", url: "https://youtube.com/" },
-    { label: "Blog", url: "https://blog.naver.com/" },
+    { label: "인스타그램", url: "https://instagram.com/" },
+    { label: "블로그", url: "https://blog.naver.com/" },
+    { label: "유튜브", url: "https://youtube.com/" },
+    { label: "쓰레드", url: "https://threads.net/" },
+    { label: "브런치스토리", url: "https://brunch.co.kr/" },
   ],
   contact: {
     title: "함께 배우는 시간을 만들어볼까요?",
@@ -1115,9 +1117,9 @@ function App() {
                 {data.contact.text}
               </p>
               <div style={{ marginTop: 30, color: "rgba(255,255,255,.62)", lineHeight: 1.8, fontSize: 14 }}>
-                {data.brand.email}
+                이메일: <a href={`mailto:${data.brand.email}`} style={{ color: "rgba(255,255,255,.72)", textDecoration: "underline" }}>{data.brand.email}</a>
                 <br />
-                {data.brand.phone}
+                전화: <a href={`tel:${data.brand.phone}`} style={{ color: "rgba(255,255,255,.72)", textDecoration: "underline" }}>{data.brand.phone}</a>
               </div>
             </div>
 
