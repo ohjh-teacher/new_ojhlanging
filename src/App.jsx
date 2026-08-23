@@ -600,6 +600,39 @@ function App() {
             </strong>
             {data.brand.title}
             <div style={{ marginTop: 18 }}>{data.brand.audience}</div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 18 }}>
+              {data.sns.map((item, i) => (
+                <a
+                  key={i}
+                  href={item.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    color: colors.text,
+                    textDecoration: "none",
+                    background: colors.soft,
+                    padding: "6px 12px",
+                    borderRadius: 20,
+                    fontSize: 12,
+                    fontWeight: 700,
+                    border: `1px solid ${colors.line}`,
+                    transition: "all 0.2s ease",
+                    display: "inline-flex",
+                    alignItems: "center",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = colors.paper;
+                    e.currentTarget.style.borderColor = colors.accent;
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = colors.soft;
+                    e.currentTarget.style.borderColor = colors.line;
+                  }}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -1219,14 +1252,34 @@ function App() {
           <div>
             <strong style={{ color: "#fff" }}>{data.brand.name}</strong> · {data.brand.title}
           </div>
-          <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             {data.sns.map((item, i) => (
               <a
                 key={i}
                 href={item.url}
                 target="_blank"
                 rel="noreferrer"
-                style={{ color: "inherit", textDecoration: "none" }}
+                style={{
+                  color: "#fff",
+                  textDecoration: "none",
+                  background: "rgba(255,255,255,.08)",
+                  padding: "8px 16px",
+                  borderRadius: 24,
+                  fontSize: 13,
+                  fontWeight: 700,
+                  border: "1px solid rgba(255,255,255,.16)",
+                  transition: "all 0.2s ease",
+                  display: "inline-flex",
+                  alignItems: "center",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = "rgba(255,255,255,.16)";
+                  e.currentTarget.style.borderColor = "rgba(255,255,255,.32)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = "rgba(255,255,255,.08)";
+                  e.currentTarget.style.borderColor = "rgba(255,255,255,.16)";
+                }}
               >
                 {item.label}
               </a>
